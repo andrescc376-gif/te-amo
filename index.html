@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para mi persona favorita</title>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #ff4d6d;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: left;
+            border: 2px solid #ff4d6d;
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(20, 20, 20, 0.95);
+            box-shadow: 0 0 25px #ff4d6d;
+            z-index: 10;
+            max-width: 80%;
+        }
+
+        #typing-text { font-size: 1.1rem; white-space: pre-wrap; margin-bottom: 20px; }
+        .cursor { display: inline-block; width: 10px; background-color: #ff4d6d; animation: blink 0.7s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-family: 'Courier New';
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 20;
+        }
+        button:hover { background: #ff758f; transform: scale(1.1); }
+
+        .heart { position: absolute; top: -20px; color: #ff4d6d; font-size: 20px; user-select: none; z-index: 1; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+        
+        #player { display: none; } /* Ocultar el reproductor */
+    </style>
+</head>
+<body>
+
+    <div id="player"></div>
+
+    <div id="start-screen">
+        <button onclick="startEverything()">Abrir mensaje ❤️</button>
+    </div>
+
+    <div class="container" id="main-card" style="display: none;">
+        <div id="typing-text"></div><span class="cursor">&nbsp;</span>
+    </div>
+
+    <script>
+        // CONFIGURACIÓN
+        const videoId = "dQw4w9WgXcQ"; // CAMBIA ESTO por el ID del video de YouTube
+        const text = // Iniciando protocolo de amor...
+while (corazon == latiendo) {
+    if (estoy_contigo) {
+        felicidad = Infinity;
+        printf("Eres mi código favorito.");
+    }
+    printf("¡Feliz San Valentín!");
+    return "TE AMO ❤️";
+};
+
+        let i = 0;
+        var player;
+
+        // Cargar API de YouTube
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/watch?v=CJr8am6pZco";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '0',
+                width: '0',
+                videoId: videoId,
+                events: { 'onReady': onPlayerReady }
+            });
+        }
+
+        function onPlayerReady(event) {
+            // El reproductor está listo
+        }
+
+        function startEverything() {
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('main-card').style.display = 'block';
+            player.playVideo(); // Inicia la música
+            typeWriter(); // Inicia el texto
+            setInterval(createHeart, 300); // Inicia corazones
+        }
+
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typing-text").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
